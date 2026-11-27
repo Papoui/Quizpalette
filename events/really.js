@@ -38,7 +38,7 @@ module.exports = {
             // Réponse à la phrase avec l'attribut foundWord des paires dans foundWordsList
 
             const list = [...new Set(foundWordsList.map(item => item.foundWord))].join(", ");
-            gif = await fetch(`https://api.klipy.com/api/v1/${klipyApiKey}/gifs/search?page=1&per_page=50&q=unimpressed&customer_id={customer_id}&locale={country_code}&content_filter={content_filter}`);
+            gif = await fetch(`https://api.klipy.com/api/v1/${klipyApiKey}/gifs/search?page=1&per_page=50&q=unimpressed`);
             gif = await gif.json();
             gif = gif.data.data[Math.floor(Math.random() * gif.data.data.length)].file.hd.gif.url;
             message.reply({ 
@@ -65,5 +65,5 @@ module.exports = {
             }
         }
     }
-}
+};
 
